@@ -4,13 +4,15 @@ import { postgresAdapter } from "./postgres";
 import { mysqlAdapter } from "./mysql";
 import { redisAdapter } from "./redis";
 import { firebaseAdapter } from "./firebase";
+import { libsqlAdapter } from "./libsql";
 
 const adapters: Record<DatabaseType, IDatabaseAdapter> = {
   mongodb: mongoAdapter,
   postgres: postgresAdapter,
   mysql: mysqlAdapter,
   redis: redisAdapter,
-  firebase: firebaseAdapter
+  firebase: firebaseAdapter,
+  libsql: libsqlAdapter
 };
 
 export const getDatabaseAdapter = (dbType: DatabaseType): IDatabaseAdapter => {

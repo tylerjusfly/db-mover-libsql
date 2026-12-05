@@ -44,6 +44,7 @@ const DB_NAMES: Record<string, string> = {
   mysql: "MySQL",
   redis: "Redis",
   firebase: "Firebase",
+  libsql: "libSQL",
 };
 
 const PAGE_SIZE = 50;

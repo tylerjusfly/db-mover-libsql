@@ -14,6 +14,7 @@ const DATABASES = [
   { id: "mysql", name: "MySQL" },
   { id: "redis", name: "Redis" },
   { id: "firebase", name: "Firebase" },
+  { id: "libsql", name: "libSQL" },
 ];
 
 export function DbSelector({ onSelect, selected }: IDbSelectorProps) {
@@ -39,7 +40,7 @@ export function DbSelector({ onSelect, selected }: IDbSelectorProps) {
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, delay: 0.1 }}
-        className="grid w-full max-w-5xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5"
+        className="grid w-full max-w-5xl grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-6"
       >
         {DATABASES.map((db) => {
           const isSelected = selected === db.id;

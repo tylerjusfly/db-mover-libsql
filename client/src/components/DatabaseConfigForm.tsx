@@ -19,7 +19,7 @@ import { CheckBox } from './ui/checkbox';
 import { TableSelectionModal } from './TableSelectionModal';
 import { cn } from "@/lib/utils";
 import { DatabaseMode, IBrowseConfig, ICopyConfig, IDownloadConfig, IFirebaseConfig } from "@/types/browser";
-import { trackTelemetry } from "@/lib/telemetry";
+import { trackTelemetry, type TelemetryDatabaseType } from "@/lib/telemetry";
 
 interface IDatabaseConfigFormProps {
 	dbType: string;
@@ -37,6 +37,7 @@ const getPlaceholder = (dbType: string): string => {
 		case 'mysql': return 'mysql://user:pass@host:3306/dbname';
 		case 'redis': return 'redis://:pass@host:6379/0';
 		case 'firebase': return 'https://<databaseid>.firebaseio.com';
+		case 'libsql': return 'libsql://<db>-<org>.turso.io?authToken=<token>';
 		default: return 'connection string';
 	}
 };
@@ -48,6 +49,7 @@ const validateUri = (uri: string, dbType: string): boolean => {
 		mysql: /^mysql:\/\//,
 		redis: /^redis?:\/\//,
 		firebase: /^https:\/\/([a-z0-9-]+)(-default-rtdb)?\.(firebaseio\.com|firebasedatabase\.app)(\/.*)?$/i,
+		libsql: /^(libsql|https?|wss?):\/\//i,
 	};
 	const pattern = patterns[dbType];
 	return pattern ? pattern.test(uri) : false;
@@ -80,7 +82,7 @@ const clearDraft = (dbType: string) => {
 };
 
 const DB_NAMES: Record<string, string> = {
-	mongodb: 'MongoDB', postgres: 'PostgreSQL', mysql: 'MySQL', redis: 'Redis', firebase: 'Firebase',
+	mongodb: 'MongoDB', postgres: 'PostgreSQL', mysql: 'MySQL', redis: 'Redis', firebase: 'Firebase', libsql: 'libSQL',
 };
 
 function GuideModal({ dbType, onClose }: { dbType: string; onClose: () => void }) {
@@ -98,6 +100,7 @@ function GuideModal({ dbType, onClose }: { dbType: string; onClose: () => void }
 		mysql: 'mysql://user:pass@host:3306/dbname',
 		redis: 'redis://:password@host:6379/0',
 		firebase: 'https://<database-id>.firebaseio.com',
+		libsql: 'libsql://<db>-<org>.turso.io?authToken=<token>',
 	};
 
 	return (
@@ -310,15 +313,15 @@ export function DatabaseConfigForm({ dbType, onStartCopy, onStartDownload, onSta
 			});
 			const result = await response.json() as { success?: boolean; message?: string };
 			if (!response.ok || !result.success) {
-				trackTelemetry('connection_verification_failed', { databaseType: dbType as 'mongodb' | 'postgres' | 'mysql' | 'redis' | 'firebase' });
+				trackTelemetry('connection_verification_failed', { databaseType: dbType as TelemetryDatabaseType });
 				toast.error('Connection failed', { description: result.message || 'Unable to verify this connection.' });
 				return;
 			}
 
-			trackTelemetry('connection_verified', { databaseType: dbType as 'mongodb' | 'postgres' | 'mysql' | 'redis' | 'firebase' });
+			trackTelemetry('connection_verified', { databaseType: dbType as TelemetryDatabaseType });
 			toast.success('Connection successful');
 		} catch {
-			trackTelemetry('connection_verification_failed', { databaseType: dbType as 'mongodb' | 'postgres' | 'mysql' | 'redis' | 'firebase' });
+			trackTelemetry('connection_verification_failed', { databaseType: dbType as TelemetryDatabaseType });
 			toast.error('Connection failed', { description: 'Unable to reach the verification service.' });
 		} finally {
 			setVerifying(false);
@@ -481,7 +484,7 @@ export function DatabaseConfigForm({ dbType, onStartCopy, onStartDownload, onSta
 							onClick={() => {
 								setMode(m);
 								trackTelemetry("mode_selected", {
-									databaseType: dbType as "mongodb" | "postgres" | "mysql" | "redis" | "firebase",
+									databaseType: dbType as TelemetryDatabaseType,
 									mode: m === "browse" ? "browser" : m,
 								});
 							}}

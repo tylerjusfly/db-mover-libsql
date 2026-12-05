@@ -167,7 +167,7 @@ const RELAYABLE_ERROR_CODES = new Set([
 /** Ceiling on reported counters, so a forged payload cannot move the published totals. */
 const MAX_RELAYED_COUNT = 1e12;
 
-const RELAYABLE_DATABASE_TYPES = new Set(["mongodb", "postgres", "mysql", "redis", "firebase"]);
+const RELAYABLE_DATABASE_TYPES = new Set(["mongodb", "postgres", "mysql", "redis", "firebase", "libsql"]);
 const RELAYABLE_MODES = new Set(["copy", "download", "browser"]);
 
 const TELEMETRY_MAX_BODY_BYTES = 4096;
@@ -543,6 +543,7 @@ const TESTIMONIAL_VALID_DB_TYPES = new Set([
   "mysql",
   "redis",
   "firebase",
+  "libsql",
   "general",
 ]);
 
@@ -628,6 +629,7 @@ app.post("/api/migrate/verify", async (c) => {
     mysql: /^mysql:\/\//,
     redis: /^rediss?:\/\//,
     firebase: /^https:\/\/([a-z0-9-]+)(-default-rtdb)?\.(firebaseio\.com|firebasedatabase\.app)(\/.*)?$/i,
+    libsql: /^(libsql|https?|wss?):\/\//i,
   };
 
   const pattern = uriPatterns[dbType as DatabaseType];

@@ -4,7 +4,8 @@ export type DatabaseBrandId =
   | "postgresql"
   | "mysql"
   | "redis"
-  | "firebase";
+  | "firebase"
+  | "libsql";
 
 export type DatabaseBrandTheme = "dark" | "light";
 export type DatabaseBrandVariant = "icon" | "wordmark";
@@ -95,6 +96,21 @@ export const DATABASE_BRANDS: IDatabaseBrand[] = [
       wordmark: {
         light: `${DB_LOGO_ROOT}/firebase-wordmark.svg`,
         dark: `${DB_LOGO_ROOT}/firebase-wordmark.svg`,
+      },
+    },
+  },
+  {
+    // Placeholder artwork until the official Turso/libSQL logo is added to db-logos.
+    id: "libsql",
+    label: "libSQL",
+    assets: {
+      icon: {
+        light: `${DB_LOGO_ROOT}/libsql-icon.svg`,
+        dark: `${DB_LOGO_ROOT}/libsql-icon.svg`,
+      },
+      wordmark: {
+        light: `${DB_LOGO_ROOT}/libsql-icon.svg`,
+        dark: `${DB_LOGO_ROOT}/libsql-icon.svg`,
       },
     },
   },

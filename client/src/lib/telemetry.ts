@@ -9,7 +9,7 @@ export type TelemetryEventName =
   | "browser_preview_loaded"
   | "browser_preview_failed";
 
-export type TelemetryDatabaseType = "mongodb" | "postgres" | "mysql" | "redis" | "firebase";
+export type TelemetryDatabaseType = "mongodb" | "postgres" | "mysql" | "redis" | "firebase" | "libsql";
 export type TelemetryMode = "copy" | "download" | "browser";
 
 export interface ITelemetryProperties {

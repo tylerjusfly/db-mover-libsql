@@ -9,7 +9,7 @@ import {
 import { getDatabaseAdapter } from "../databases";
 import { ServiceAccount } from "firebase-admin";
 
-const DATABASE_TYPES: DatabaseType[] = ["mongodb", "postgres", "mysql", "redis", "firebase"];
+const DATABASE_TYPES: DatabaseType[] = ["mongodb", "postgres", "mysql", "redis", "firebase", "libsql"];
 const MAX_PREVIEW_LIMIT = 100;
 const DEFAULT_PREVIEW_LIMIT = 50;
 
@@ -50,6 +50,7 @@ const validateUri = (dbType: DatabaseType, sourceUri: string, firebaseType?: str
     mysql: /^mysql:\/\//,
     redis: /^rediss?:\/\//,
     firebase: /^https:\/\/([a-z0-9-]+)(-default-rtdb)?\.(firebaseio\.com|firebasedatabase\.app)(\/.*)?$/i,
+    libsql: /^(libsql|https?|wss?):\/\//i,
   };
 
   if (!patterns[dbType].test(sourceUri)) {

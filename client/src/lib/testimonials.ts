@@ -6,6 +6,7 @@ export type TestimonialDbType =
   | "mysql"
   | "redis"
   | "firebase"
+  | "libsql"
   | "general";
 
 export interface ITestimonial {

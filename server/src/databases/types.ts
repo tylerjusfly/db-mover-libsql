@@ -1,7 +1,7 @@
 import { ServiceAccount } from "firebase-admin";
 import { Writable } from "stream";
 
-export type DatabaseType = "mongodb" | "postgres" | "mysql" | "redis" | "firebase";
+export type DatabaseType = "mongodb" | "postgres" | "mysql" | "redis" | "firebase" | "libsql";
 export type BrowserObjectType = "collection" | "table" | "keyspace" | "path";
 
 export interface IBrowserConnection {

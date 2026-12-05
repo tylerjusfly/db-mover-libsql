@@ -30,7 +30,7 @@ export interface IBrowseConfig {
 }
 
 export interface IBrowserConnectionPayload extends IBrowseConfig {
-  dbType: "mongodb" | "postgres" | "mysql" | "redis" | "firebase";
+  dbType: "mongodb" | "postgres" | "mysql" | "redis" | "firebase" | "libsql";
 }
 
 export interface IBrowserObject {

@@ -209,6 +209,11 @@ export function TableSelectionModal({
       "Foreign keys pointing to unselected tables will be safely omitted during migration.",
     );
   }
+  if (dbType === "libsql") {
+    selectionNotices.push(
+      "Foreign keys pointing to unselected tables are kept, so writes to those tables may fail on the target until the referenced tables are copied too. Views are only copied when every table is selected.",
+    );
+  }
   if (hiddenSchemaCount > 0) {
     selectionNotices.push(
       `${hiddenSchemaCount} table${hiddenSchemaCount === 1 ? "" : "s"} outside the public schema ${hiddenSchemaCount === 1 ? "is" : "are"} hidden — transfers currently support the public schema only.`,
